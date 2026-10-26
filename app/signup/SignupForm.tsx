@@ -50,7 +50,7 @@ function formatPaise(paise: number): string {
   return `${CURRENCY}${(paise / 100).toLocaleString("en-IN", { maximumFractionDigits: 2 })}`;
 }
 
-type SlugStatus = "idle" | "checking" | "available" | "taken" | "invalid";
+type SlugStatus = "idle" | "checking" | "available" | "taken" | "invalid" | "error";
 
 type StoredSignupForm = {
   plan: string;
@@ -140,7 +140,9 @@ export default function SignupForm({
             setSlugStatus("available");
           }
         } catch {
-          if (slugCheckToken.current === token) setSlugStatus("idle");
+          // The check-in app didn't answer properly (not running, wrong address, blocked). Say so: otherwise the
+          // button below just stays disabled with no explanation.
+          if (slugCheckToken.current === token) setSlugStatus("error");
         }
       },
       slug ? 400 : 0,
@@ -217,6 +219,10 @@ export default function SignupForm({
     ) : slugStatus === "invalid" ? (
       <span className="inline-flex items-center gap-1 text-bad">
         <XCircle className="w-3.5 h-3.5" /> Lowercase letters, numbers, and hyphens only
+      </span>
+    ) : slugStatus === "error" ? (
+      <span className="inline-flex items-center gap-1 text-bad">
+        <XCircle className="w-3.5 h-3.5" /> Couldn&apos;t check this code. Please check your connection and try again.
       </span>
     ) : null;
 
