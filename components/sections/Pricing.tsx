@@ -79,7 +79,7 @@ export default function Pricing() {
             href={trialUrl()}
             className="text-[0.75rem] text-ink-3 underline decoration-hairline underline-offset-2 transition-colors duration-200 hover:text-brand"
           >
-            Or start a 14-day free trial of every Scale feature — no card required
+            Or start a 7-day free trial for up to 5 employees — no card required
           </a>
 
           <div className="mt-2 flex items-center gap-3">

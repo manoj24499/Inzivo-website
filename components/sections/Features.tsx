@@ -64,7 +64,7 @@ export default function Features() {
           ))}
         </div>
 
-        {/* The remaining four, as a hairline-ruled grid */}
+        {/* The text-only rest, as a hairline-ruled grid */}
         <div
           data-reveal
           data-reveal-group

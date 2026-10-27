@@ -171,8 +171,8 @@ export const PRICING_FAQ = [
     a: "No. Inzivo runs on the phones your team already carries and a browser for the admin console — there is no proprietary terminal to buy, no biometric scanner to wire in, and no per-location charge. The app is free on both stores.",
   },
   {
-    q: "What happens after the 14-day trial?",
-    a: "The trial covers every Scale feature with no card on file. When it ends you pick a plan; if you do nothing, the workspace goes read-only rather than being deleted, so nothing is lost while you decide.",
+    q: "What happens after the 7-day trial?",
+    a: "The trial runs for 7 days from the moment you activate your account, with no card on file and up to 5 employees. We email you two days before it ends. When it ends the account is paused — you and your employees can't sign in or check in — until you choose a plan, and choosing one switches it straight back on.",
   },
   {
     q: "Can we change plans mid-term?",

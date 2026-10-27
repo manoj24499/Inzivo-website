@@ -50,6 +50,7 @@ export const SURFACES = [
       "Their own attendance history, grouped by day",
       "Apply for leave and log overtime in-app",
       "Push notifications for reminders and decisions",
+      "Check-ins and field visits queue offline and sync when signal returns",
     ],
   },
   {
@@ -122,6 +123,18 @@ export const FEATURES = [
     eyebrow: "Calendar",
     title: "Holidays and leave types",
     body: "A company holiday calendar that stops a public holiday being flagged as absence, and separate balances for casual, sick, earned and comp-off — each counted down as it's approved, visible to the employee in the app.",
+  },
+  {
+    id: "offline",
+    eyebrow: "Connectivity",
+    title: "Check-in that survives a dead zone",
+    body: "With no signal, the phone saves the check-in or check-out — photo, location and the moment it happened — and sends it when it reconnects. The server still applies leave, the one-record-per-day rule, lateness and face match, and an offline check-in outside the radius is flagged for your review rather than silently accepted. Field visits and the location trail queue the same way.",
+  },
+  {
+    id: "places",
+    eyebrow: "Field teams",
+    title: "Tell field staff where to go today",
+    body: "Assign up to 40 places a day to each field worker by search or by pasting a map link. Their app lists them nearest-first, gives directions to each one, lets them skip a stop with a reason, and marks a place visited once a visit is logged there.",
   },
 ];
 
@@ -227,6 +240,8 @@ export const ADMIN_TABS = [
       "Per-visit photo evidence and time on site",
       "Distance-based travel reimbursement",
       "Mock-GPS readings rejected before they are stored",
+      "Excel export per field worker: daily summary, logged and detected stops",
+      "An alert when a field worker's location sharing stops",
     ],
   },
   {
@@ -268,6 +283,18 @@ export const ADMIN_EXTRAS = [
   {
     title: "Workspace settings",
     body: "Grace periods, ping intervals, offline thresholds, photo retention and which work modes your organisation allows — all configurable without a deploy.",
+  },
+  {
+    title: "Manual entries",
+    body: "An employee who forgot to check in requests the missed day from the app, with a reason, for up to the last seven days. You approve it or add the entry yourself, and it stays marked as manual in the record.",
+  },
+  {
+    title: "Alerts that find you",
+    body: "A notification badge for what needs a decision: field workers whose tracking has stopped, employees outside their area for longer than you allow, and check-ins that skipped the face check.",
+  },
+  {
+    title: "A tour, not a training course",
+    body: "A ten-step walkthrough of the console, a setup checklist, and a CSV template for importing your whole team. The console also has a dark theme for night-shift desks.",
   },
 ];
 
@@ -328,7 +355,7 @@ export const FAQ = [
   },
   {
     q: "What if an employee has no phone signal on site?",
-    a: "Check-in needs connectivity today; the honest answer is that a fully offline queue is on the roadmap, not shipped. In practice field teams check in before entering a low-signal site, and where that isn't possible an admin can add the record against the employee's location trail, with the edit logged.",
+    a: "The app saves the check-in or check-out on the phone — photo and location included — and sends it when signal returns, keeping the time it was actually captured. The server then applies the same rules as any other record: approved leave, one record per day, lateness and face match. An offline check-in outside the radius is accepted but flagged for you to review. Three honest limits: it's the mobile app only (the shared kiosk needs a connection), a record older than six hours is refused and has to be added by an admin, and you can switch offline check-in off in settings.",
   },
   {
     q: "How long does rollout take?",

@@ -81,7 +81,7 @@ the same wrapper the mock currently occupies.
 Earlier versions of this site led with kiosk mode — a shared tablet by the door.
 That has been removed from the marketing site entirely: the section, the mockup,
 the pricing bullet, two FAQ answers, the hero copy, the footer link and the
-SEO/Open Graph descriptions. The positioning is now phone-first, with the six
+SEO/Open Graph descriptions. The positioning is now phone-first, with the
 capabilities in `FEATURES` taking the space it used to occupy.
 
 The kiosk still exists in the product (`/kiosk` in the checkin-app repo). If it
