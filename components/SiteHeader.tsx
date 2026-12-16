@@ -43,11 +43,11 @@ export default function SiteHeader() {
         <a
           href="/#top"
           className="flex shrink-0 items-center gap-2.5 text-ink"
-          aria-label="Inzivo home"
+          aria-label="Trawos home"
         >
           <Logo className="h-[1.6rem] w-[1.6rem]" />
           <span className="text-[1.0625rem] font-bold tracking-[-0.03em]">
-            Inzivo
+            Trawos
           </span>
         </a>
 

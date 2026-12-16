@@ -46,7 +46,7 @@ export default function KioskMock({ className = "" }: { className?: string }) {
             <span className="flex items-center gap-2 text-ink">
               <Logo className="h-5 w-5" />
               <span className="text-[0.8rem] font-bold tracking-[-0.03em]">
-                Inzivo
+                Trawos
               </span>
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-ok-muted px-2 py-1">

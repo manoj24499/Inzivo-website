@@ -14,11 +14,11 @@ import {
 import { ADMIN_EXTRAS, ADMIN_TABS } from "@/lib/content";
 
 const URLS: Record<string, string> = {
-  presence: "app.inzivo.com/admin/dashboard",
-  leave: "app.inzivo.com/admin/leave",
-  shifts: "app.inzivo.com/admin/shifts",
-  field: "app.inzivo.com/admin/field-workers",
-  payroll: "app.inzivo.com/admin/overtime",
+  presence: "app.trawos.com/admin/dashboard",
+  leave: "app.trawos.com/admin/leave",
+  shifts: "app.trawos.com/admin/shifts",
+  field: "app.trawos.com/admin/field-workers",
+  payroll: "app.trawos.com/admin/overtime",
 };
 
 export default function AdminConsole() {

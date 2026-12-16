@@ -3,7 +3,7 @@ import { Lock } from "lucide-react";
 
 /** Desktop browser chrome for the admin-console mockups. */
 export default function BrowserFrame({
-  url = "app.inzivo.com/admin/dashboard",
+  url = "app.trawos.com/admin/dashboard",
   children,
   className = "",
 }: {

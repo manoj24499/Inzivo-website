@@ -1,6 +1,6 @@
-# Inzivo — marketing website
+# Trawos — marketing website
 
-The public site for **Inzivo**, the employee attendance platform whose admin
+The public site for **Trawos**, the employee attendance platform whose admin
 app lives in `qube-space-login/checkin-app` and whose mobile client lives in
 `Native/checkin-app`.
 
@@ -17,7 +17,7 @@ npm run lint
 ## Design system
 
 Colours, type, spacing and radii come from `design-system/BRAND.md` in the
-checkin-app repo — the **Inzivo** palette (brand orange `#ef6c00`, warm
+checkin-app repo — the **Trawos** palette (brand orange `#ef6c00`, warm
 off-white `#FBF9F7`, dark presence panel `#241E19`), *not* the legacy
 "Nocturne" palette still live in the web admin app. Everything is declared once
 as Tailwind v4 theme variables at the top of `app/globals.css`; there are no

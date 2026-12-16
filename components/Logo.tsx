@@ -1,12 +1,13 @@
 /**
- * The Inzivo "Z-gate" mark: a top bar, a bottom bar, and an orange diagonal
- * stroke connecting them. Geometry is lifted verbatim from
- * design-system/logo.svg so the site and the app render the same mark.
+ * The Trawos "Slant T" mark: a top bar and an orange stem leaning under it
+ * (T for Trawos, "Track Work Status"; replaced the Inzivo "Z-gate" on 16 Dec
+ * 2026). Geometry is the same as the app's design-system/logo.svg so the site
+ * and the app render the same mark.
  *
- * The bars use `currentColor` so the mark inverts correctly on dark panels.
- * `animate` plays the documented build-in (top bar in from the left, diagonal
- * wipes top-to-bottom, bottom bar in from the right) and is reserved for
- * genuine once-per-view moments — never for the header, which remounts.
+ * The bar uses `currentColor` so the mark inverts correctly on dark panels.
+ * `animate` plays the build-in (top bar in from the left, then the stem wipes
+ * top-to-bottom) and is reserved for genuine once-per-view moments — never for
+ * the header, which remounts. CSS class names keep their old "zgate-" prefix.
  */
 export default function Logo({
   className = "",
@@ -20,7 +21,7 @@ export default function Logo({
       viewBox="0 0 104 104"
       className={`${animate ? "zgate-animate " : ""}${className}`}
       role="img"
-      aria-label="Inzivo"
+      aria-label="Trawos"
       fill="none"
     >
       <rect
@@ -33,16 +34,8 @@ export default function Logo({
       />
       <path
         className="zgate-diagonal"
-        d="M88 16 L38 88 H16 L66 16 Z"
+        d="M62 30 L50 88 H36 L48 30 Z"
         fill="#ef6c00"
-      />
-      <rect
-        className="zgate-bottom"
-        x="16"
-        y="74"
-        width="72"
-        height="14"
-        fill="currentColor"
       />
     </svg>
   );
@@ -53,7 +46,7 @@ export function Wordmark({ className = "" }: { className?: string }) {
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
       <Logo className="h-7 w-7 shrink-0" />
       <span className="text-[1.0625rem] font-bold tracking-[-0.03em]">
-        Inzivo
+        Trawos
       </span>
     </span>
   );

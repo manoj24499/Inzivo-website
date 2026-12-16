@@ -62,7 +62,7 @@ export async function POST(request: Request) {
   }
 
   // Visible in your server logs / hosting dashboard until a destination is wired up.
-  console.info("[inzivo] demo request", {
+  console.info("[trawos] demo request", {
     name,
     email,
     company,

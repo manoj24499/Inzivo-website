@@ -40,7 +40,7 @@ export default function SiteFooter() {
             <div className="flex items-center gap-2.5 text-ink">
               <Logo className="h-7 w-7" />
               <span className="text-[1.0625rem] font-bold tracking-[-0.03em]">
-                Inzivo
+                Trawos
               </span>
             </div>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-2">

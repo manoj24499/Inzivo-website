@@ -96,8 +96,8 @@ export default function MotionProvider({
 
     const moved = () =>
       readerTookOver ||
-      (window as unknown as { __inzivoReaderMoved?: boolean })
-        .__inzivoReaderMoved === true;
+      (window as unknown as { __trawosReaderMoved?: boolean })
+        .__trawosReaderMoved === true;
 
     const jumpTo = (id: string) =>
       // Instant, not smooth: a deep link should arrive, not animate the reader

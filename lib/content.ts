@@ -15,7 +15,7 @@ export const HOW_IT_WORKS = [
   },
   {
     n: "02",
-    title: "Inzivo checks where they are",
+    title: "Trawos checks where they are",
     body: "The app reads the device's location and measures the distance to the applicable target — the office, the employee's registered home address, or nothing at all for field staff. Being close enough is not a suggestion; the server recomputes it independently on every attempt.",
     meta: "Geofence · Haversine",
   },
@@ -93,7 +93,7 @@ export const FEATURES = [
     size: "wide" as const,
     eyebrow: "Field teams",
     title: "Travel claims that reconcile themselves",
-    body: "The distance your field staff actually covered is already in the system — it comes out of the location trail their phone recorded while they were on the clock. Inzivo turns it into the reimbursement figure, so nobody is approving a number typed into a form from memory.",
+    body: "The distance your field staff actually covered is already in the system — it comes out of the location trail their phone recorded while they were on the clock. Trawos turns it into the reimbursement figure, so nobody is approving a number typed into a form from memory.",
     points: [
       "Distance computed from the day's real trail",
       "Per-kilometre rate you set once",
@@ -305,7 +305,7 @@ export const SECURITY = [
   },
   {
     title: "Fake-GPS readings are refused",
-    body: "Android flags locations coming from a mock provider. Inzivo blocks the check-in in the app and sends the flag to the server, which rejects it again — and silently drops mocked readings from the background ping stream.",
+    body: "Android flags locations coming from a mock provider. Trawos blocks the check-in in the app and sends the flag to the server, which rejects it again — and silently drops mocked readings from the background ping stream.",
   },
   {
     title: "Credentials are hashed, never stored",
@@ -321,7 +321,7 @@ export const SECURITY = [
   },
   {
     title: "Your data stays exportable",
-    body: "Everything Inzivo holds about your organisation comes back out as CSV whenever you ask, including after you stop paying. No lock-in through your own attendance history.",
+    body: "Everything Trawos holds about your organisation comes back out as CSV whenever you ask, including after you stop paying. No lock-in through your own attendance history.",
   },
 ];
 
@@ -339,7 +339,7 @@ export const FAQ = [
   },
   {
     q: "How is this different from a fingerprint or face scanner?",
-    a: "A scanner proves a finger was present at a box. Inzivo proves a specific person was at a specific place at a specific time, with a photo and coordinates attached — and it costs nothing in hardware, works for field staff who are never near the box, and cannot be defeated by a colleague punching in for someone.",
+    a: "A scanner proves a finger was present at a box. Trawos proves a specific person was at a specific place at a specific time, with a photo and coordinates attached — and it costs nothing in hardware, works for field staff who are never near the box, and cannot be defeated by a colleague punching in for someone.",
   },
   {
     q: "What stops someone checking in from home for the office?",

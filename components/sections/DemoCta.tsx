@@ -105,7 +105,7 @@ export default function DemoCta() {
                   <p className="mx-auto mt-3 max-w-sm text-[0.9375rem] leading-relaxed text-on-dark-2">
                     We&rsquo;ll reply within one working day with two or three
                     slots. If it&rsquo;s urgent, write to us directly at
-                    hello@inzivo.app.
+                    hello@trawos.com.
                   </p>
                 </div>
               ) : (
@@ -192,7 +192,7 @@ export default function DemoCta() {
                   </button>
 
                   <p className="text-center text-[0.6875rem] leading-relaxed text-on-dark-3">
-                    We use this only to contact you about Inzivo. No newsletter,
+                    We use this only to contact you about Trawos. No newsletter,
                     no third parties.
                   </p>
                 </form>

@@ -168,7 +168,7 @@ export const PRICING_FAQ = [
   },
   {
     q: "Is there a setup or hardware fee?",
-    a: "No. Inzivo runs on the phones your team already carries and a browser for the admin console — there is no proprietary terminal to buy, no biometric scanner to wire in, and no per-location charge. The app is free on both stores.",
+    a: "No. Trawos runs on the phones your team already carries and a browser for the admin console — there is no proprietary terminal to buy, no biometric scanner to wire in, and no per-location charge. The app is free on both stores.",
   },
   {
     q: "What happens after the 7-day trial?",

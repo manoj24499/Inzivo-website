@@ -29,16 +29,16 @@ const inter = localFont({
   fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
 });
 
-const SITE_URL = "https://inzivo.app";
+const SITE_URL = "https://trawos.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Inzivo — attendance that proves itself",
-    template: "%s · Inzivo",
+    default: "Trawos — attendance that proves itself",
+    template: "%s · Trawos",
   },
   description:
-    "Inzivo is an employee attendance platform with photo-verified, geofenced check-in from your team's own phones, face verification, live field-team location and travel reimbursement, and one admin console for shifts, leave, overtime and payroll-ready exports.",
+    "Trawos (Track Work Status) is an employee attendance platform with photo-verified, geofenced check-in from your team's own phones, face verification, live field-team location and travel reimbursement, and one admin console for shifts, leave, overtime and payroll-ready exports.",
   keywords: [
     "attendance system",
     "employee check-in app",
@@ -52,14 +52,14 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: SITE_URL,
-    siteName: "Inzivo",
-    title: "Inzivo — attendance that proves itself",
+    siteName: "Trawos",
+    title: "Trawos — attendance that proves itself",
     description:
       "Photo-verified, geofenced check-in from your team's own phones. Live field-team location. One admin console for shifts, leave, overtime and exports.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Inzivo — attendance that proves itself",
+    title: "Trawos — attendance that proves itself",
     description:
       "Photo-verified, geofenced check-in from your team's own phones, with one admin console behind it.",
   },
@@ -90,15 +90,15 @@ export const viewport: Viewport = {
  * forces these elements visible.
  *
  * The same script starts listening for real reader input immediately, well
- * before React hydrates. MotionProvider reads `__inzivoReaderMoved` so that a
+ * before React hydrates. MotionProvider reads `__trawosReaderMoved` so that a
  * reader who starts scrolling on a deep-linked page is never yanked to the
  * anchor afterwards — by the time a React effect could attach those listeners,
  * the first flick of a trackpad has already happened.
  */
 const REVEAL_FAILSAFE = `(function(){try{window.setTimeout(function(){
 document.documentElement.classList.remove('reveal-armed')},2600);
-window.__inzivoReaderMoved=false;
-var f=function(){window.__inzivoReaderMoved=true};
+window.__trawosReaderMoved=false;
+var f=function(){window.__trawosReaderMoved=true};
 ['wheel','touchstart','keydown','pointerdown'].forEach(function(e){
 window.addEventListener(e,f,{passive:true,once:true})});
 }catch(e){}})();`;

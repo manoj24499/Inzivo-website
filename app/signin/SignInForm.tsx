@@ -89,7 +89,7 @@ export default function SignInForm({ callbackUrl }: { callbackUrl: string }) {
         <div className="rounded-lg border border-hairline bg-surface/85 p-7 shadow-[0_30px_70px_-30px_rgba(26,21,18,0.35)] backdrop-blur-xl sm:p-9">
           <div className="flex items-center gap-3 text-ink">
             <Logo animate className="h-9 w-9" />
-            <span className="text-xl font-bold tracking-[-0.03em]">Inzivo</span>
+            <span className="text-xl font-bold tracking-[-0.03em]">Trawos</span>
           </div>
 
           <div className="mt-7 flex flex-col gap-1.5">
