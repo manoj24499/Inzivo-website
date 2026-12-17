@@ -29,10 +29,12 @@ Two brand rules are carried over deliberately:
 - **Primary buttons are never filled orange.** The design system reserves solid
   fill for dark panels only, so the site's primary CTA uses the dark ink fill
   and the secondary is an orange outline.
-- **The Z-gate mark** is drawn from the same geometry as `design-system/logo.svg`
-  and uses `currentColor` for its bars so it inverts on dark sections. Its
-  documented build-in animation (`zgate-*` keyframes) is used only in the hero
-  and the closing CTA — never in the header, which remounts.
+- **The logo** (`components/Logo.tsx`) is drawn from the master files in
+  `../trawos-logo/svg` and uses `currentColor` for its dark parts so it inverts
+  on dark sections. Use `Wordmark` where the name should show, and `Logo` for
+  the T alone (with `small` at 32px or below); never put the two side by side.
+  The build-in animation (`logo-draw` keyframes) is used only in the hero, the
+  closing CTA, sign-in and checkout — never in the header, which remounts.
 
 ## Where to edit things
 

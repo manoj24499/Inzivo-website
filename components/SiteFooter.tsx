@@ -1,4 +1,4 @@
-import Logo from "./Logo";
+import { Wordmark } from "./Logo";
 
 const COLUMNS = [
   {
@@ -37,11 +37,8 @@ export default function SiteFooter() {
       <div className="shell py-16 md:py-20">
         <div className="grid gap-12 md:grid-cols-[1.4fr_repeat(3,1fr)] md:gap-8">
           <div>
-            <div className="flex items-center gap-2.5 text-ink">
-              <Logo className="h-7 w-7" />
-              <span className="text-[1.0625rem] font-bold tracking-[-0.03em]">
-                Trawos
-              </span>
+            <div className="text-ink">
+              <Wordmark className="h-8" />
             </div>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-2">
               Photo-verified, geofenced attendance for teams that work in an

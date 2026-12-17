@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { Check, FlaskConical, Lock, ShieldCheck, X } from "lucide-react";
-import Logo from "@/components/Logo";
+import { Wordmark } from "@/components/Logo";
 import { CURRENCY } from "@/lib/pricing";
 
 /**
@@ -118,8 +118,7 @@ export default async function DevPayPage({
 
           <div className="p-6 sm:p-8">
             <div className="flex items-center gap-3 text-ink">
-              <Logo animate className="h-8 w-8" />
-              <span className="text-lg font-bold tracking-[-0.03em]">Trawos</span>
+              <Wordmark animate className="h-8" />
               <span className="ml-auto inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-xs font-medium text-ink-2">
                 <Lock className="h-3.5 w-3.5" /> Secure checkout
               </span>

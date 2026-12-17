@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Check, Delete, MapPin } from "lucide-react";
-import Logo from "../Logo";
+import { Wordmark } from "../Logo";
 
 /**
  * The /kiosk screen as it looks on a shared tablet by the door: employee ID +
@@ -43,11 +43,8 @@ export default function KioskMock({ className = "" }: { className?: string }) {
         {/* Left — entry pad */}
         <div className="flex flex-col p-4 sm:p-6">
           <div className="flex items-center justify-between">
-            <span className="flex items-center gap-2 text-ink">
-              <Logo className="h-5 w-5" />
-              <span className="text-[0.8rem] font-bold tracking-[-0.03em]">
-                Trawos
-              </span>
+            <span className="text-ink">
+              <Wordmark className="h-5" />
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-ok-muted px-2 py-1">
               <MapPin className="h-2.5 w-2.5 text-ok" strokeWidth={3} />

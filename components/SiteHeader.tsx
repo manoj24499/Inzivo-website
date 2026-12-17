@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
-import Logo from "./Logo";
+import { Wordmark } from "./Logo";
 
 const NAV = [
   { label: "How it works", href: "/#how-it-works" },
@@ -42,13 +42,10 @@ export default function SiteHeader() {
       <div className="shell flex h-16 items-center justify-between gap-6 md:h-[4.5rem]">
         <a
           href="/#top"
-          className="flex shrink-0 items-center gap-2.5 text-ink"
+          className="flex shrink-0 items-center text-ink"
           aria-label="Trawos home"
         >
-          <Logo className="h-[1.6rem] w-[1.6rem]" />
-          <span className="text-[1.0625rem] font-bold tracking-[-0.03em]">
-            Trawos
-          </span>
+          <Wordmark className="h-7" />
         </a>
 
         <nav className="hidden items-center gap-1 lg:flex">

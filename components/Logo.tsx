@@ -1,16 +1,106 @@
 /**
- * The Trawos "Slant T" mark: a top bar and an orange stem leaning under it
- * (T for Trawos, "Track Work Status"; replaced the Inzivo "Z-gate" on 16 Dec
- * 2026). Geometry is the same as the app's design-system/logo.svg so the site
- * and the app render the same mark.
+ * The Trawos logo: a T made of two pairs of parallel tracks that meet in one
+ * stem, and a wordmark in which that T is the first letter and a split circle
+ * is the "o" (replaced the "Slant T" on 17 Dec 2026). The outlines are copied
+ * from the master files in ../trawos-logo/svg; change them there first.
  *
- * The bar uses `currentColor` so the mark inverts correctly on dark panels.
- * `animate` plays the build-in (top bar in from the left, then the stem wipes
- * top-to-bottom) and is reserved for genuine once-per-view moments — never for
- * the header, which remounts. CSS class names keep their old "zgate-" prefix.
+ * Everything except the orange uses `currentColor`, so both inverts correctly
+ * on dark panels. `animate` plays the build-in (left track, then right track,
+ * drawn top to bottom) and is reserved for genuine once-per-view moments,
+ * never the header, which remounts.
  */
+
+const ORANGE = "#ef6c00";
+
+const TRACKS = {
+  left: [
+    "M10 22C14.83 22 19.67 22 24.5 22C30.6 22 36.45 24.42 40.76 28.74C45.08 33.05 47.5 38.9 47.5 45C47.5 67.33 47.5 89.67 47.5 112L57.5 112C57.5 89.67 57.5 67.33 57.5 45C57.5 36.25 54.02 27.85 47.83 21.67C41.65 15.48 33.25 12 24.5 12C19.67 12 14.83 12 10 12Z",
+    "M10 37C14.83 37 19.67 37 24.5 37C26.62 37 28.66 37.84 30.16 39.34C31.66 40.84 32.5 42.88 32.5 45C32.5 67.33 32.5 89.67 32.5 112L42.5 112C42.5 89.67 42.5 67.33 42.5 45C42.5 40.23 40.6 35.65 37.23 32.27C33.85 28.9 29.27 27 24.5 27C19.67 27 14.83 27 10 27Z",
+  ],
+  right: [
+    "M110 12C105.17 12 100.33 12 95.5 12C86.75 12 78.35 15.48 72.17 21.67C65.98 27.85 62.5 36.25 62.5 45C62.5 67.33 62.5 89.67 62.5 112L72.5 112C72.5 89.67 72.5 67.33 72.5 45C72.5 38.9 74.92 33.05 79.24 28.74C83.55 24.42 89.4 22 95.5 22C100.33 22 105.17 22 110 22Z",
+    "M110 27C105.17 27 100.33 27 95.5 27C90.73 27 86.15 28.9 82.77 32.27C79.4 35.65 77.5 40.23 77.5 45C77.5 67.33 77.5 89.67 77.5 112L87.5 112C87.5 89.67 87.5 67.33 87.5 45C87.5 42.88 88.34 40.84 89.84 39.34C91.34 37.84 93.38 37 95.5 37C100.33 37 105.17 37 110 37Z",
+  ],
+};
+
+/** Each pair of lines merged into one, so the mark stays clear at 32px and below. */
+const TRACKS_SMALL = {
+  left: [
+    "M8 36C13 36 18 36 23 36C25.39 36 27.68 36.95 29.36 38.64C31.05 40.32 32 42.61 32 45C32 67.33 32 89.67 32 112L56 112C56 89.67 56 67.33 56 45C56 36.25 52.52 27.85 46.33 21.67C40.15 15.48 31.75 12 23 12C18 12 13 12 8 12Z",
+  ],
+  right: [
+    "M112 12C107 12 102 12 97 12C88.25 12 79.85 15.48 73.67 21.67C67.48 27.85 64 36.25 64 45C64 67.33 64 89.67 64 112L88 112C88 89.67 88 67.33 88 45C88 42.61 88.95 40.32 90.64 38.64C92.32 36.95 94.61 36 97 36C102 36 107 36 112 36Z",
+  ],
+};
+
+/** r, a, w, the left half of the o, s. */
+const LETTERS = [
+  {
+    x: 118.5,
+    d: "M14.5 112C14.5 87.33 14.5 62.67 14.5 38L0 38C0 62.67 0 87.33 0 112ZM14.5 73C14.5 67.56 16.66 62.35 20.5 58.5C24.35 54.66 29.56 52.5 35 52.5C37 52.5 39 52.5 41 52.5L41 38C39 38 37 38 35 38C25.72 38 16.82 41.69 10.25 48.25C3.69 54.82 0 63.72 0 73Z",
+  },
+  {
+    x: 165.5,
+    d: "M6 52.5C13.5 52.5 21 52.5 28.5 52.5C32.28 52.5 35.9 54 38.58 56.67C41.25 59.35 42.75 62.97 42.75 66.75C42.75 81.83 42.75 96.92 42.75 112L57.25 112C57.25 96.92 57.25 81.83 57.25 66.75C57.25 59.13 54.22 51.81 48.83 46.42C43.44 41.03 36.12 38 28.5 38C21 38 13.5 38 6 38ZM50 67.25C40.79 67.25 31.58 67.25 22.38 67.25C16.44 67.25 10.75 69.61 6.55 73.8C2.36 78 0 83.69 0 89.62C0 95.56 2.36 101.25 6.55 105.45C10.75 109.64 16.44 112 22.37 112C31.58 112 40.79 112 50 112L50 97.5C40.79 97.5 31.58 97.5 22.38 97.5C20.29 97.5 18.28 96.67 16.81 95.19C15.33 93.72 14.5 91.71 14.5 89.62C14.5 87.54 15.33 85.53 16.81 84.06C18.28 82.58 20.29 81.75 22.38 81.75C31.58 81.75 40.79 81.75 50 81.75Z",
+  },
+  {
+    x: 229,
+    d: "M20.5 112L0 38H15.5L36.0 112ZM20.5 112L41.0 38H56.5L36.0 112ZM61.5 112L41.0 38H56.5L77.0 112ZM61.5 112L82.0 38H97.5L77.0 112Z",
+  },
+  {
+    x: 332.5,
+    d: "M39 22A38 38 0 0 0 39 98Z",
+  },
+  {
+    x: 420.5,
+    d: "M59.75 60.12C59.75 54.26 57.42 48.63 53.27 44.48C49.12 40.33 43.49 38 37.62 38C32.42 38 27.21 38 22 38C16.13 38 10.5 40.33 6.36 44.48C2.21 48.63 -0.12 54.26 -0.12 60.12C-0.13 65.99 2.21 71.62 6.36 75.77C10.5 79.92 16.13 82.25 22 82.25C27.21 82.25 32.42 82.25 37.62 82.25C39.65 82.25 41.59 83.05 43.02 84.48C44.45 85.91 45.25 87.85 45.25 89.88C45.25 91.9 44.45 93.84 43.02 95.27C41.59 96.7 39.65 97.5 37.62 97.5C32.42 97.5 27.21 97.5 22 97.5C19.98 97.5 18.04 96.7 16.61 95.27C15.18 93.84 14.38 91.9 14.38 89.88L-0.12 89.88C-0.12 95.74 2.21 101.37 6.36 105.52C10.5 109.67 16.13 112 22 112C27.21 112 32.42 112 37.62 112C43.49 112 49.12 109.67 53.27 105.52C57.42 101.37 59.75 95.74 59.75 89.88C59.75 84.01 57.42 78.38 53.27 74.23C49.12 70.08 43.49 67.75 37.62 67.75C32.42 67.75 27.21 67.75 22 67.75C19.98 67.75 18.04 66.95 16.61 65.52C15.18 64.09 14.38 62.15 14.38 60.12C14.38 58.1 15.18 56.16 16.61 54.73C18.04 53.3 19.98 52.5 22 52.5C27.21 52.5 32.42 52.5 37.62 52.5C39.65 52.5 41.59 53.3 43.02 54.73C44.45 56.16 45.25 58.1 45.25 60.12Z",
+  },
+];
+
+const O_RIGHT = {
+  x: 332.5,
+  d: "M43.500 50A38 38 0 0 1 43.500 126Z",
+};
+
+function Tracks({ small = false }: { small?: boolean }) {
+  const { left, right } = small ? TRACKS_SMALL : TRACKS;
+  return (
+    <>
+      <path className="logo-left" d={left.join("")} fill="currentColor" />
+      <path className="logo-right" d={right.join("")} fill={ORANGE} />
+    </>
+  );
+}
+
+/** The T on its own. Pass `small` when it is shown at 32px or below. */
 export default function Logo({
   className = "",
+  animate = false,
+  small = false,
+}: {
+  className?: string;
+  animate?: boolean;
+  small?: boolean;
+}) {
+  return (
+    <svg
+      viewBox="6 8 108 108"
+      className={`${animate ? "logo-animate " : ""}${className}`}
+      role="img"
+      aria-label="Trawos"
+      fill="none"
+    >
+      <Tracks small={small} />
+    </svg>
+  );
+}
+
+/**
+ * The full "Trawos" logo. Set its size with a height class; the width follows.
+ * The T is already in the name, so never place `Logo` beside it.
+ */
+export function Wordmark({
+  className = "h-7",
   animate = false,
 }: {
   className?: string;
@@ -18,36 +108,22 @@ export default function Logo({
 }) {
   return (
     <svg
-      viewBox="0 0 104 104"
-      className={`${animate ? "zgate-animate " : ""}${className}`}
+      viewBox="10 12 470.25 114"
+      className={`w-auto shrink-0 ${animate ? "logo-animate " : ""}${className}`}
       role="img"
       aria-label="Trawos"
       fill="none"
     >
-      <rect
-        className="zgate-top"
-        x="16"
-        y="16"
-        width="72"
-        height="14"
-        fill="currentColor"
-      />
-      <path
-        className="zgate-diagonal"
-        d="M62 30 L50 88 H36 L48 30 Z"
-        fill="#ef6c00"
-      />
+      <Tracks />
+      {LETTERS.map((letter) => (
+        <path
+          key={letter.x}
+          transform={`translate(${letter.x} 0)`}
+          d={letter.d}
+          fill="currentColor"
+        />
+      ))}
+      <path transform={`translate(${O_RIGHT.x} 0)`} d={O_RIGHT.d} fill={ORANGE} />
     </svg>
-  );
-}
-
-export function Wordmark({ className = "" }: { className?: string }) {
-  return (
-    <span className={`inline-flex items-center gap-2.5 ${className}`}>
-      <Logo className="h-7 w-7 shrink-0" />
-      <span className="text-[1.0625rem] font-bold tracking-[-0.03em]">
-        Trawos
-      </span>
-    </span>
   );
 }

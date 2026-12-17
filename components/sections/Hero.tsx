@@ -96,7 +96,7 @@ export default function Hero() {
               data-hero-eyebrow
               className="inline-flex items-center gap-2.5 rounded-full border border-hairline bg-surface/80 py-1.5 pr-4 pl-1.5 backdrop-blur"
             >
-              <Logo className="h-6 w-6 shrink-0" animate />
+              <Logo className="h-6 w-6 shrink-0" animate small />
               <span className="text-[0.72rem] font-semibold text-ink-2">
                 Attendance for teams that aren&rsquo;t all in one building
               </span>

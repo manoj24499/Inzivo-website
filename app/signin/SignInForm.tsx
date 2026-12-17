@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Eye, EyeOff, ShieldCheck } from "lucide-react";
-import Logo from "@/components/Logo";
+import { Wordmark } from "@/components/Logo";
 import AttendanceBackdrop from "@/components/auth/AttendanceBackdrop";
 import { APP_URL } from "@/lib/links";
 
@@ -87,9 +87,8 @@ export default function SignInForm({ callbackUrl }: { callbackUrl: string }) {
 
       <div className="relative z-10 w-full max-w-[440px]">
         <div className="rounded-lg border border-hairline bg-surface/85 p-7 shadow-[0_30px_70px_-30px_rgba(26,21,18,0.35)] backdrop-blur-xl sm:p-9">
-          <div className="flex items-center gap-3 text-ink">
-            <Logo animate className="h-9 w-9" />
-            <span className="text-xl font-bold tracking-[-0.03em]">Trawos</span>
+          <div className="text-ink">
+            <Wordmark animate className="h-9" />
           </div>
 
           <div className="mt-7 flex flex-col gap-1.5">
