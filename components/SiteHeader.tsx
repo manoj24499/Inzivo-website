@@ -10,6 +10,8 @@ const NAV = [
   { label: "Who it's for", href: "/#who-its-for" },
   { label: "Admin console", href: "/#admin" },
   { label: "Pricing", href: "/#pricing" },
+  { label: "Login / Sign in", href: "/signin" },
+  { label: "Privacy policy", href: "/privacy" },
 ];
 
 export default function SiteHeader() {
@@ -48,12 +50,12 @@ export default function SiteHeader() {
           <Wordmark className="h-7" />
         </a>
 
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav className="hidden items-center gap-0 lg:flex xl:gap-1">
           {NAV.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="relative rounded-sm px-3 py-2 text-sm font-medium text-ink-2 transition-colors hover:text-ink"
+              className="relative whitespace-nowrap rounded-sm px-2 py-2 text-[13px] font-medium text-ink-2 transition-colors hover:text-ink xl:px-3 xl:text-sm"
             >
               {item.label}
             </a>
@@ -63,13 +65,13 @@ export default function SiteHeader() {
         <div className="hidden items-center gap-2 md:flex">
           <a
             href="/signin"
-            className="rounded-sm px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:text-brand"
+            className="whitespace-nowrap rounded-sm px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:text-brand"
           >
             Sign in
           </a>
           <a
             href="/#demo"
-            className="rounded-sm bg-ink px-4 py-2.5 text-sm font-semibold text-on-dark transition-colors hover:bg-panel"
+            className="whitespace-nowrap rounded-sm bg-ink px-4 py-2.5 text-sm font-semibold text-on-dark transition-colors hover:bg-panel"
           >
             Book a demo
           </a>
