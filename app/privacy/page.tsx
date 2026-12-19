@@ -2,14 +2,13 @@ import type { Metadata } from "next";
 
 /* Privacy policy for the Trawos website, web portal and phone app (also the link given to Google Play).
    Plain-English and kept to what the product actually does; review it with whoever handles legal before relying
-   on it, and bump UPDATED whenever the text changes. */
+   on it. */
 
 export const metadata: Metadata = {
   title: "Privacy policy",
   description: "How Trawos collects, uses and protects personal data in its attendance website and phone app.",
 };
 
-const UPDATED = "19 December 2026";
 const CONTACT = "dev.a2m8ai@gmail.com";
 
 const SECTIONS: { id: string; title: string; body: React.ReactNode }[] = [
@@ -36,7 +35,12 @@ const SECTIONS: { id: string; title: string; body: React.ReactNode }[] = [
         </li>
         <li>
           <strong>Photos:</strong> a photo taken when you check in or out, used as proof of presence and, where your
-          employer turns it on, to check that the face matches your registered photo.
+          employer turns it on, to check that the face matches your registered face.
+        </li>
+        <li>
+          <strong>Face template:</strong> when face check is set up, your enrollment photo is turned into a face
+          template (a set of numbers that describes your face). We store only this template, and use it only to
+          confirm it is really you at check-in. It cannot be turned back into your photo.
         </li>
         <li>
           <strong>Location:</strong> your location when you check in or out, to confirm you are inside your work
@@ -92,9 +96,17 @@ const SECTIONS: { id: string; title: string; body: React.ReactNode }[] = [
           photos and the locations recorded while you are checked in.
         </p>
         <p>
-          <strong>Service providers:</strong> companies that host our servers and database, and deliver push
-          notifications (such as Google Firebase), process data only to run Trawos for us.
+          <strong>Service providers:</strong> these companies process data only to run Trawos for us:
         </p>
+        <ul>
+          <li>Supabase: our database.</li>
+          <li>Our hosting provider: runs the website, web portal and servers.</li>
+          <li>Expo and Google Firebase: deliver push notifications to your phone.</li>
+          <li>Resend: sends emails such as password resets.</li>
+          <li>OpenStreetMap: shows maps and turns locations into addresses.</li>
+          <li>OpenRouteService: works out travel distance between places.</li>
+          <li>Tailscale: a private, encrypted link between our servers, including our face check server.</li>
+        </ul>
         <p>
           <strong>The law:</strong> we may share data if a valid legal request requires it.
         </p>
@@ -107,8 +119,9 @@ const SECTIONS: { id: string; title: string; body: React.ReactNode }[] = [
     body: (
       <ul>
         <li>
-          <strong>Location (including background):</strong> to check you are at work when you check in, and while you
-          stay checked in.
+          <strong>Location (including background):</strong> to check you are at work when you check in, and to record
+          your location from check-in until check-out, even when the app is closed or the screen is off. Tracking
+          stops as soon as you check out, and the app never tracks you outside working hours.
         </li>
         <li>
           <strong>Camera:</strong> to take the check-in photo.
@@ -129,11 +142,23 @@ const SECTIONS: { id: string; title: string; body: React.ReactNode }[] = [
     body: (
       <>
         <p>
-          Data is sent over encrypted connections (HTTPS) and access is limited to the people who need it. We keep
-          your data for as long as your employer uses Trawos and you are on their team. When your employer removes
-          you or closes their account, your data is deleted or anonymised, except where the law requires us to keep
-          it longer.
+          Data is sent over encrypted connections (HTTPS) and access is limited to the people who need it.
         </p>
+        <ul>
+          <li>
+            <strong>Check-in, check-out and field visit photos:</strong> deleted automatically after 45 days, or after
+            the period your employer chooses.
+          </li>
+          <li>
+            <strong>Location history, attendance records and your face template:</strong> kept while you are on your
+            employer&apos;s team.
+          </li>
+          <li>
+            <strong>When your employer removes you:</strong> your account, location history, photos and face template
+            are permanently deleted 7 days later. Your employer keeps a summary of your attendance, leave and
+            reimbursement records (no photos or locations) for their payroll and legal records.
+          </li>
+        </ul>
       </>
     ),
   },
@@ -142,10 +167,12 @@ const SECTIONS: { id: string; title: string; body: React.ReactNode }[] = [
     title: "Your choices and rights",
     body: (
       <p>
-        You can ask to see, correct or delete your personal data. Because your employer manages your account, the
-        quickest route is usually your company admin; you can also write to us at{" "}
-        <a href={`mailto:${CONTACT}`}>{CONTACT}</a> and we will help. You can turn off location or camera access in
-        your phone settings at any time, but checking in will not work without them.
+        You can ask to see, correct or delete your personal data. Your employer manages your account, so changes and
+        deletion are done by your company admin: ask them to remove your account, and your data is deleted as
+        described above. If you cannot reach your admin, email us at <a href={`mailto:${CONTACT}`}>{CONTACT}</a> with
+        your name, employee ID and company, and we will pass your request to them and confirm when it is done. You can
+        turn off location or camera access in your phone settings at any time, but checking in will not work without
+        them.
       </p>
     ),
   },
@@ -182,10 +209,6 @@ export default function PrivacyPage() {
         <header className="lg:col-span-2">
           <p className="eyebrow text-brand-dark">Legal</p>
           <h1 className="mt-4 text-h1 font-semibold">Privacy policy</h1>
-          <p className="mt-4 max-w-[60ch] text-[17px] leading-[1.65] text-ink-2">
-            What Trawos collects, why, and who can see it, in plain English.
-          </p>
-          <p className="mt-3 font-mono text-[12.5px] text-ink-3">Last updated: {UPDATED}</p>
         </header>
 
         <nav aria-label="On this page" className="hidden lg:block">
