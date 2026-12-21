@@ -10,6 +10,8 @@ export const metadata: Metadata = {
 };
 
 const CONTACT = "dev.a2m8ai@gmail.com";
+// Change this whenever the policy text changes (the "Changes to this policy" section points to it).
+const UPDATED = "21 December 2026";
 
 const SECTIONS: { id: string; title: string; body: React.ReactNode }[] = [
   {
@@ -186,7 +188,7 @@ const SECTIONS: { id: string; title: string; body: React.ReactNode }[] = [
     title: "Changes to this policy",
     body: (
       <p>
-        If we change this policy, we will update the date at the top of this page. For important changes we will also
+        If we change this policy, we will update the date at the bottom of this page. For important changes we will also
         tell you in the app.
       </p>
     ),
@@ -233,6 +235,7 @@ export default function PrivacyPage() {
               {s.body}
             </section>
           ))}
+          <p className="border-t border-hairline pt-6 font-mono text-[12.5px] text-ink-3">Last updated: {UPDATED}</p>
         </article>
       </div>
     </div>
