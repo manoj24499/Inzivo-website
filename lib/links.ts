@@ -11,7 +11,7 @@
  * hand off to production, which doesn't have whatever's only been built
  * and tested locally so far.
  */
-export const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "https://qubespace-checkin-out.vercel.app";
+export const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "https://app.trawos.com";
 
 /** The existing free, no-payment self-serve flow — still lives on
  * checkin-app itself (unlike the paid signup journey), unchanged. */
